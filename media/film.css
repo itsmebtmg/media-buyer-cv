@@ -1,0 +1,47 @@
+#work [data-framer-name="Featured case notes"],
+#work [data-framer-name="More label"],
+#work [data-framer-name="More case notes"] {display:none!important}
+#founder-film {width:100%;min-width:0;color:var(--token-XadKFEXLG);font:400 17px/1.45 "Schibsted Grotesk",sans-serif}
+#founder-film button,#film-dialog button {appearance:none;background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0}
+#founder-film button:focus-visible,#film-dialog button:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+#founder-film .film-cover {position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#141413;color:white}
+.film-cover img,.film-cover video,.film-cover:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film-cover video {opacity:0;transition:opacity .25s}
+.film-cover.previewing video {opacity:1}
+.film-cover:after {content:"";background:linear-gradient(transparent 65%,#0009)}
+.film-play {display:grid;place-items:center;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(48px,6vw,76px);aspect-ratio:1;background:#111b;border:1px solid #fffd;backdrop-filter:blur(10px);border-radius:50%;transition:scale .22s;transform-origin:0 0}
+.film-play svg {margin-left:3px}
+.film-caption {position:absolute;bottom:5%;left:3%;right:3%;z-index:1;display:flex;justify-content:space-between;text-transform:uppercase;font:12px "Fragment Mono",monospace;letter-spacing:.05em}
+#founder-film .film-credit,.film-chapters span,.film-chapters time {font:13px/1.6 "Fragment Mono",monospace;color:var(--token-Iv21jaLds)}
+#founder-film .film-credit {margin:14px 0 32px}
+#founder-film .film-chapters button {display:grid;width:100%;grid-template-columns:6% 1fr auto auto;align-items:center;gap:16px;text-align:left;font-weight:550;letter-spacing:-.025em;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:20px 0}
+.film-chapters button:after {content:"↗";font:20px Arial;transition:transform .2s}
+#film-dialog {margin:auto;padding:0;border:0;width:min(92vw,142vh,1440px);max-width:none;overflow:visible;background:black;color:white}
+#film-dialog::backdrop {background:rgba(0,0,0,.91)}
+#film-dialog video {display:block;width:100%;aspect-ratio:16/9;max-height:82dvh}
+#film-dialog button {position:absolute;bottom:100%;right:0;font:32px/44px Arial;width:44px}
+html:has(#film-dialog[open]) {overflow:hidden}
+@media(max-width:600px){
+ #founder-film .film-chapters button {font-size:15px;gap:10px;padding:16px 0}
+ #founder-film .film-credit,.film-chapters time,.film-chapters span {font-size:11px}
+ .film-caption {font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .film-cover:hover .film-play {scale:1.08}
+ .film-chapters button:hover:after {transform:translate(2px,-2px)}
+ #film-dialog[open],#founder-film {animation:show-film .35s ease-out}
+ @keyframes show-film {from{opacity:0}to{opacity:1}}
+}
+#main [data-framer-name="Logo"] {display:none!important}
+#founder-film .film-heading {font:600 22px/1.25 "Schibsted Grotesk",sans-serif;letter-spacing:-.035em;margin:38px 0 18px;color:inherit}
+#founder-film .film-chapters .chapter-copy {font:inherit;letter-spacing:inherit;color:inherit}
+.chapter-copy strong {font-weight:600}
+.chapter-copy small,#founder-film .film-note {display:block;font:400 15px/1.5 "Schibsted Grotesk",sans-serif;letter-spacing:0;color:color-mix(in srgb,currentColor 78%,transparent);margin-top:6px;max-width:68ch}
+#founder-film .film-note {font-size:13px;max-width:none;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:18px;margin:0}
+#founder-film .film-chapters button {align-items:baseline}
+@media(max-width:600px){
+ #founder-film .film-chapters button{grid-template-columns:20px 1fr auto auto;gap:6px}
+ .chapter-copy small{font-size:14px;margin-right:-48px}
+ #founder-film .film-heading{font-size:20px}
+}
+#main [data-framer-name="Tool logos"]{display:none!important}
