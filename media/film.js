@@ -1,11 +1,26 @@
 (() => {
   const dialog = document.querySelector('#film-dialog');
   const player = dialog.querySelector('video');
-  let trigger;
+  let trigger, chapterSource, requestId = 0;
+  const filmUrl = '/media/founder-film.mp4?v=3';
+  // Some static hosts ignore byte ranges. A local blob supports accurate seeks.
+  function seekableSource() {
+    if (!chapterSource) {
+      chapterSource = fetch(filmUrl).then(response => {
+        if (!response.ok) throw new Error('Film unavailable');
+        return response.blob();
+      }).then(blob => URL.createObjectURL(blob)).catch(error => {
+        chapterSource = undefined;
+        throw error;
+      });
+    }
+    return chapterSource;
+  }
   function close() { dialog.close(); }
   dialog.querySelector('button').onclick = close;
   dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
   dialog.addEventListener('close', () => {
+    requestId++;
     player.pause();
     trigger?.focus({preventScroll:true});
   });
@@ -32,14 +47,30 @@
       } catch { stop(); }
     };
     cover.onpointerleave = stop;
-    film.addEventListener('click', event => {
+    film.addEventListener('click', async event => {
       const button = event.target.closest('button[data-time]');
       if (!button) return;
       trigger = button;
       stop();
       dialog.showModal();
-      if (!player.src) player.src = '/media/founder-film.mp4?v=3';
-      player.currentTime = Number(button.dataset.time);
+      const id = ++requestId;
+      const time = Number(button.dataset.time);
+      if (time && !player.src.startsWith('blob:')) {
+        dialog.setAttribute('aria-busy', 'true');
+        dialog.style.cursor = 'progress';
+        try {
+          const src = await seekableSource();
+          if (id !== requestId || !dialog.open) return;
+          player.src = src;
+        } catch {
+          if (id !== requestId || !dialog.open) return;
+          player.src = filmUrl;
+        } finally {
+          dialog.removeAttribute('aria-busy');
+          dialog.style.cursor = '';
+        }
+      } else if (!player.src) player.src = filmUrl;
+      player.currentTime = time;
       player.play().catch(() => {});
     });
     content.append(film);
