@@ -36,9 +36,10 @@ if(stage){
  function alignPreview(){
   if(!sheet.offsetWidth)return;
   const mobile=matchMedia('(max-width:809px)').matches;
-  const zoom=Math.abs(new DOMMatrixReadOnly(getComputedStyle(sheet).transform).a)||1;
-  const scale=mobile?Math.min(1,(stage.clientWidth-36)/(sheet.offsetWidth*zoom),
-   (stage.clientHeight-sheet.offsetTop-22)/(sheet.offsetHeight*zoom)):1;
+  // Fit once at the largest Framer scale (0.38 x 1.18), preserving the scroll animation.
+  const peakScale=0.38*1.18;
+  const scale=mobile?Math.min(1,(stage.clientWidth-36)/(sheet.offsetWidth*peakScale),
+   (stage.clientHeight-sheet.offsetTop-22)/(sheet.offsetHeight*peakScale)):1;
   const factor=String(+Math.max(.1,scale).toFixed(5));
   if(sheet.style.scale!==factor)sheet.style.scale=factor;
   const box=sheet.getBoundingClientRect(),frame=stage.getBoundingClientRect();
