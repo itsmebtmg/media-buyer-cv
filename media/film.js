@@ -38,7 +38,7 @@
       trigger = button;
       stop();
       dialog.showModal();
-      if (!player.src) player.src = '/media/founder-film.mp4?v=2';
+      if (!player.src) player.src = '/media/founder-film.mp4?v=3';
       player.currentTime = Number(button.dataset.time);
       player.play().catch(() => {});
     });

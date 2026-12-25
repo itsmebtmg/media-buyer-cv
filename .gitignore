@@ -5,3 +5,6 @@
 /portfolio.js
 /portfolio.css
 .env*
+.wrangler/
+.dev.vars*
+node_modules/

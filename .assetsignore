@@ -1,0 +1,15 @@
+.git/
+.gitignore
+.github/
+.wrangler/
+wrangler.jsonc
+.assetsignore
+node_modules/
+.env*
+.dev.vars*
+*.md
+SS.mp4
+art/
+portfolio.css
+portfolio.js
+vercel.json
