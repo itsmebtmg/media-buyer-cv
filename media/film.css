@@ -45,3 +45,5 @@ html:has(#film-dialog[open]) {overflow:hidden}
  #founder-film .film-heading{font-size:20px}
 }
 #main [data-framer-name="Tool logos"]{display:none!important}
+
+@media(max-height:480px){#film-dialog{width:min(92vw,calc((100dvh - 96px)*16/9))}}
